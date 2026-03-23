@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Simon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+    <h1>Word Simon</h1>
+
+    <p>Memorize the sequence of words and repeat it back!</p>
+
+    <h2>Select Difficulty</h2>
+
+    <div>
+        <a href="/start?difficulty=1">
+            <button>Easy</button>
+        </a>
+
+        <a href="/start?difficulty=2">
+            <button>Medium</button>
+        </a>
+
+        <a href="/start?difficulty=3">
+            <button>Hard</button>
+        </a>
+    </div>
+
+</body>
+</html>

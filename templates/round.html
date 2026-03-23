@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Round {{ round }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Round {{ round }}</h1>
+
+    <p id="instruction">Memorize the sequence...</p>
+
+    <div id="sequence"></div>
+
+    <div id="input" style="display:none;">
+        <p>Enter the sequence:</p>
+
+        <form method="POST" action="/check_answer">
+            <input type="text" name="guess" autocomplete="off">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+        const sequence = "{{ sequence | join(',') }}";
+        const time = Number("{{ time }}");
+
+        startSequence(sequence, time);
+    </script>
+
+</body>
